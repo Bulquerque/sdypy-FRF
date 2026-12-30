@@ -102,7 +102,7 @@ def convert_frf(input_frfs, omega, input_frf_form, output_frf_form):
         raise('Only frf forms d, v and a are supported.')
 
     # do the conversion
-    output_frfs = np.zeros_like(input_frfs)
+    output_frfs = np.zeros_like(input_frfs, dtype=np.result_type(input_frfs, np.complex64))
     for i in range(nr_frfs):
         order = output_frf_form[i] - input_frf_form[i]
         if (order > 2) or (order <-2):

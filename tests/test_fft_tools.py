@@ -37,6 +37,15 @@ def test_derivation_integration():
     np.testing.assert_allclose(V, VfromD_freq, atol=1e-8)
     np.testing.assert_allclose(A, AfromD_freq, atol=1e-7)
 
+
+def test_convert_frf_preserves_imaginary_component_for_real_input():
+    # A real receptance becomes imaginary mobility after differentiation.
+    receptance = np.array([1.0, 2.0, 3.0])
+    omega = np.array([1.0, 2.0, 3.0])
+    mobility = fft_tools.convert_frf(receptance, omega, 'd', 'v')
+    np.testing.assert_allclose(mobility, [1j, 4j, 9j])
+
+
 if __name__ == '__main__':
     test_derivation_integration()
     
